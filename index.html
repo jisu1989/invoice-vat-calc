@@ -535,7 +535,7 @@
   @media (max-width:640px){ .cta-box{padding:20px 18px} }
   .cta-box h2{margin:10px 0 4px; font-size:clamp(19px, 2.5vw, 24px); font-weight:800; letter-spacing:-.03em}
   .cta-box > p{margin:0 0 16px; font-size:13.5px; color:var(--muted)}
-  .cta-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .cta-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:12px}
   @media (max-width:760px){ .cta-grid{grid-template-columns:1fr} }
   .cta-card{background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 18px 16px; display:flex; flex-direction:column}
   .cta-tag{align-self:flex-start; font-size:11.5px; font-weight:800; color:var(--blue-dark); background:var(--blue-soft); border-radius:999px; padding:3px 10px; margin-bottom:8px}
@@ -958,9 +958,18 @@
   <section class="wrap cta-section no-print" id="more">
     <div class="cta-box">
       <span class="eyebrow">함께 보면 좋은 도구</span>
-      <h2>새는 돈은 막고, 사업 관리는 한 화면에</h2>
-      <p>이 페이지는 1인 사업자를 위한 무료 도구입니다. 아래 도구도 참고해 보세요.</p>
+      <h2>견적 다음은, 수금과 세금 준비</h2>
+      <p>이 페이지는 1인 사업자를 위한 무료 도구입니다. 견적서를 뽑았다면 아래 도구로 1년 장부를 이어 가세요.</p>
       <div class="cta-grid">
+        <!-- 업셀 카드: 2027 Freelancer Invoice & Client Cashflow Kit ($9) -->
+        <article class="cta-card">
+          <span class="cta-tag">견적 이후 · 수금·부가세 장부</span>
+          <h3>2027 프리랜서 인보이스 &amp; 현금흐름 키트</h3>
+          <p>여기서 뽑은 견적을 1년 장부로 이어 가세요. 발행 40행 인보이스 트래커 · 연체 D-Day 자동 · 부가세 10%·3.3% 원천징수 자동 · 거래처별 미수금 · 월 순현금흐름 대시보드. 엑셀·구글시트 한 파일, 매크로 없음.</p>
+          <div class="cta-actions">
+            <a class="btn btn-soft btn-sm" href="https://jisuoh.gumroad.com/l/freelancer-invoice-cashflow-kit?utm_source=invoice-vat-calc&amp;utm_medium=referral&amp;utm_campaign=upsell_p5&amp;utm_content=cta_card" target="_blank" rel="noopener">키트 보기 ($9)</a>
+          </div>
+        </article>
         <article class="cta-card">
           <span class="cta-tag">구독 · 고정지출</span>
           <h3>구독·고정지출 ‘새는 돈 방어’ 키트</h3>
