@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jisu1989.github.io/invoice-vat-calc/sitemap.xml

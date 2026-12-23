@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무료 견적서 생성기 · 부가세·3.3% 원천징수 계산기 | 10초 견적서</title>
+<meta name="description" content="1인 사업자·프리랜서를 위한 무료 견적서 생성기와 부가세(10%)·3.3% 원천징수 계산기. 공급가액↔합계 역산, 세전↔실수령 계산, 품목 자동 합계, A4 인쇄·PDF 저장까지 설치 없이 브라우저에서 무료로.">
+<meta name="keywords" content="무료 견적서, 견적서 양식, 견적서 생성기, 부가세 계산기, 부가세 역산, 3.3% 원천징수 계산기, 프리랜서 실수령액, 세전 실수령 계산, 간이과세 일반과세 차이, 견적서 PDF, 견적서 인쇄, 공급가액 합계 계산">
+<meta name="robots" content="index, follow">
+<meta name="author" content="ProTech">
+<link rel="canonical" href="https://jisu1989.github.io/invoice-vat-calc/">
+<meta name="theme-color" content="#3182F6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233182F6'/%3E%3Crect x='16' y='11' width='32' height='42' rx='6' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Cpath d='M22 21h20M22 31h20M22 41h12' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="무료 견적서 · 부가세 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="무료 견적서 생성기 · 부가세·3.3% 원천징수 계산기">
+<meta property="og:description" content="견적서는 10초 만에, 부가세(10%)와 원천징수(3.3%)는 자동으로. 설치·회원가입 없이 브라우저에서 무료로, 입력한 내용은 서버로 전송되지 않습니다.">
+<meta property="og:url" content="https://jisu1989.github.io/invoice-vat-calc/">
+<meta property="og:image" content="https://jisu1989.github.io/invoice-vat-calc/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="무료 견적서 생성기 · 부가세·3.3% 원천징수 계산기">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="무료 견적서 생성기 · 부가세·3.3% 원천징수 계산기">
+<meta name="twitter:description" content="견적서는 10초 만에, 부가세·3.3% 원천징수는 자동으로. 설치 없이 브라우저에서 무료로.">
+<meta name="twitter:image" content="https://jisu1989.github.io/invoice-vat-calc/og-image.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://jisu1989.github.io/invoice-vat-calc/#webapp",
+      "name": "무료 견적서 생성기 · 부가세·3.3% 원천징수 계산기",
+      "url": "https://jisu1989.github.io/invoice-vat-calc/",
+      "description": "1인 사업자·프리랜서를 위한 무료 견적서 생성기와 부가세(10%)·3.3% 원천징수 계산기. 공급가액과 합계 역산, 세전과 실수령 계산, 품목 자동 합계, A4 인쇄·PDF 저장을 브라우저에서 무료로 제공합니다.",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "부가가치세 계산기, 원천징수 계산기, 견적서 작성",
+      "operatingSystem": "Any (Web Browser)",
+      "browserRequirements": "HTML5·JavaScript를 지원하는 최신 브라우저",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "featureList": [
+        "공급가액에서 부가세 10%와 합계 계산",
+        "합계 금액에서 공급가액과 부가세 역산",
+        "프리랜서 3.3% 원천징수 세전·실수령 계산 및 역산",
+        "간이과세·일반과세 간단 비교 메모",
+        "10초 무료 견적서 작성과 품목 자동 합계",
+        "A4 인쇄 및 PDF 저장",
+        "브라우저 로컬 저장(서버 전송 없음)"
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "ProTech",
+        "url": "https://protech.one/"
+      },
+      "isRelatedTo": [
+        {
+          "@type": "WebApplication",
+          "name": "구독료 계산기 · Sub Shield Kit",
+          "url": "https://jisu1989.github.io/sub-shield-kit/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://jisu1989.github.io/invoice-vat-calc/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "정말 무료인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 부가세·원천징수 계산, 견적서 작성, A4 인쇄·PDF 저장까지 모든 기능을 무료로 쓸 수 있습니다. 회원가입이나 설치도 필요 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 내용이 서버로 전송되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 모든 계산과 견적서 작성은 이용자의 브라우저 안에서만 처리됩니다. 임시저장 데이터는 이 기기의 브라우저 저장소(localStorage)에만 남습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "합계 금액에서 공급가액을 어떻게 역산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "부가세가 포함된 합계를 1.1로 나누면 공급가액이 됩니다. 예를 들어 합계 1,100,000원이면 공급가액 1,000,000원, 부가세 100,000원입니다. 이 계산기는 원 단위 반올림 기준입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "프리랜서 3.3% 원천징수는 어떻게 계산되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "사업소득 소득세 3%와 지방소득세(소득세의 10%) 0.3%를 합한 3.3%를 세전 금액에서 뺍니다. 예를 들어 세전 1,000,000원이면 원천징수 33,000원, 실수령 967,000원입니다. 반올림 기준이라 실제 원천징수와 1원 정도 차이가 날 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "간이과세자와 일반과세자는 무엇이 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "일반과세자는 공급가액의 10%를 부가세로 내고 매입세액을 공제받으며 1년에 두 번 신고합니다. 간이과세자는 직전 연도 공급대가 1억 400만 원 미만인 개인사업자 등이 적용받고, 공급대가 × 업종별 부가가치율(15~40%) × 10%로 계산해 1년에 한 번 신고합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "견적서를 PDF로 저장하려면 어떻게 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "견적서 탭에서 ‘인쇄 / PDF 저장’ 버튼을 누르면 인쇄 대화상자가 열립니다. 인쇄 대화상자의 대상(프린터)에서 ‘PDF로 저장’을 선택하세요. A4 레이아웃에 맞춰 입력 폼 없이 견적서만 출력됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "견적서에 부가세를 꼭 별도로 표시해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "과세사업자의 일반적인 견적서는 공급가액·부가세·합계를 나눠 적습니다. 면세이거나 부가세를 받지 않는 거래라면 ‘부가세 없음(면세)’을 선택하세요. 세금계산서 발급 의무는 사업 형태에 따라 다르니 세무 전문가에게 확인하는 것이 안전합니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+  :root{
+    --blue:#3182F6;
+    --blue-dark:#1B64DA;
+    --blue-soft:#E8F3FF;
+    --blue-softer:#F4F9FF;
+    --green:#0E9F6E;
+    --green-soft:#E7F7F1;
+    --ink:#191F28;
+    --ink-2:#333D4B;
+    --muted:#6B7684;
+    --muted-2:#9AA3AE;
+    --line:#E5E8EB;
+    --line-soft:#F0F2F5;
+    --bg:#F7F8FA;
+    --card:#FFFFFF;
+    --radius:20px;
+    --radius-sm:12px;
+    --shadow:0 1px 2px rgba(25,31,40,.04), 0 8px 24px rgba(25,31,40,.06);
+    --shadow-lg:0 18px 50px rgba(25,31,40,.14);
+    --font:-apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:var(--font);
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+  }
+  [hidden]{display:none !important}
+  img,svg{display:block}
+  a{color:inherit}
+  button{font-family:inherit}
+  .wrap{width:min(1080px, calc(100% - 40px)); margin:0 auto}
+  .num{font-variant-numeric:tabular-nums}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  /* ---------- header ---------- */
+  .site-header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,255,255,.86);
+    backdrop-filter:saturate(160%) blur(12px);
+    -webkit-backdrop-filter:saturate(160%) blur(12px);
+    border-bottom:1px solid rgba(229,232,235,.9);
+  }
+  .header-inner{display:flex; align-items:center; justify-content:space-between; gap:16px; height:62px}
+  .brand{display:flex; align-items:center; gap:10px; text-decoration:none; flex:none}
+  .brand-mark{
+    width:34px; height:34px; border-radius:10px; background:var(--blue); color:#fff;
+    display:grid; place-items:center; font-size:17px; font-weight:800; flex:none;
+  }
+  .brand-text strong{display:block; font-size:15px; font-weight:800; letter-spacing:-.01em; line-height:1.25}
+  .brand-text small{display:block; font-size:11px; color:var(--muted); font-weight:600; line-height:1.3}
+  .header-nav{display:flex; gap:20px; font-size:14px; font-weight:700; color:var(--ink-2)}
+  .header-nav a{text-decoration:none; white-space:nowrap}
+  .header-nav a:hover{color:var(--blue-dark)}
+  @media (max-width:760px){ .header-nav{display:none} }
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:
+      radial-gradient(720px 320px at 88% -20%, rgba(49,130,246,.16), transparent 62%),
+      radial-gradient(520px 300px at -8% 10%, rgba(14,159,110,.08), transparent 60%),
+      linear-gradient(180deg, #FFFFFF 0%, #F4F8FE 100%);
+    border-bottom:1px solid var(--line);
+    padding:44px 0 26px;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:7px;
+    font-size:13px; font-weight:700; color:var(--blue-dark);
+    background:var(--blue-soft); padding:5px 12px; border-radius:999px;
+  }
+  .eyebrow::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--blue)}
+  .hero h1{
+    margin:14px 0 10px;
+    font-size:clamp(26px, 4.4vw, 40px);
+    line-height:1.22; font-weight:800; letter-spacing:-.035em;
+  }
+  .hero-sub{margin:0; color:var(--muted); font-size:clamp(14.5px, 1.7vw, 17px); line-height:1.6; max-width:640px}
+  .hero-chips{list-style:none; display:flex; flex-wrap:wrap; gap:8px; padding:0; margin:18px 0 0}
+  .hero-chips li{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:13px; font-weight:700; color:var(--ink-2);
+    background:#fff; border:1px solid var(--line); border-radius:999px; padding:5px 12px;
+  }
+  .hero-chips li::before{content:"✓"; color:var(--green); font-weight:800}
+
+  /* ---------- tabs ---------- */
+  #calc{scroll-margin-top:78px}
+  .app{padding-top:22px}
+  .tabs{
+    display:grid; grid-template-columns:1fr 1fr; gap:6px;
+    background:#E9EDF2; border-radius:20px; padding:6px; max-width:760px; margin:0 auto 18px;
+  }
+  .tab{
+    display:flex; align-items:center; gap:12px; text-align:left;
+    border:0; background:transparent; cursor:pointer;
+    border-radius:15px; padding:12px 16px; color:var(--muted);
+    transition:background .15s ease, color .15s ease, box-shadow .15s ease;
+  }
+  .tab:hover{color:var(--ink-2)}
+  .tab[aria-selected="true"]{background:#fff; color:var(--ink); box-shadow:0 2px 10px rgba(25,31,40,.10)}
+  .tab-ico{
+    width:36px; height:36px; border-radius:10px; flex:none;
+    display:grid; place-items:center; font-size:17px; font-weight:800;
+    background:#DDE7F5; color:var(--blue-dark);
+  }
+  .tab[aria-selected="true"] .tab-ico{background:var(--blue); color:#fff}
+  .tab strong{display:block; font-size:15.5px; font-weight:800; letter-spacing:-.01em; line-height:1.3}
+  .tab small{display:block; font-size:12px; font-weight:600; opacity:.85; line-height:1.35}
+  @media (max-width:560px){
+    .tab{padding:10px 12px; gap:9px}
+    .tab small{display:none}
+    .tab-ico{width:30px; height:30px; font-size:15px}
+  }
+
+  /* ---------- common controls ---------- */
+  .card{background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:26px 28px}
+  @media (max-width:640px){ .card{padding:20px 18px; border-radius:18px} }
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    border:0; cursor:pointer; text-decoration:none; white-space:nowrap;
+    border-radius:12px; padding:12px 18px; font-size:15px; font-weight:700;
+    transition:background .12s ease, transform .08s ease, box-shadow .12s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--blue); color:#fff; box-shadow:0 6px 16px rgba(49,130,246,.28)}
+  .btn-primary:hover{background:var(--blue-dark)}
+  .btn-soft{background:var(--blue-soft); color:var(--blue-dark)}
+  .btn-soft:hover{background:#D6E8FF}
+  .btn-ghost{background:#fff; color:var(--ink-2); border:1.5px solid var(--line)}
+  .btn-ghost:hover{background:#F4F6F8}
+  .btn-sm{padding:9px 14px; font-size:13.5px; border-radius:10px}
+  .btn:focus-visible, .tab:focus-visible, .seg-btn:focus-visible, .subseg-btn:focus-visible, .chip:focus-visible, .it-del:focus-visible{
+    outline:3px solid rgba(49,130,246,.35); outline-offset:2px;
+  }
+
+  /* ---------- calculator ---------- */
+  .calc-card{padding-top:22px}
+  .seg{
+    display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:4px;
+    background:#F2F4F6; border-radius:14px; padding:4px;
+  }
+  .seg-btn{
+    border:0; background:transparent; cursor:pointer; border-radius:10px;
+    padding:10px 8px; font-size:14px; font-weight:700; color:var(--muted);
+    white-space:nowrap; transition:background .12s ease, color .12s ease, box-shadow .12s ease;
+  }
+  .seg-btn:hover{color:var(--ink-2)}
+  .seg-btn.is-active{background:#fff; color:var(--ink); box-shadow:0 1px 4px rgba(25,31,40,.12)}
+  .seg-sm{grid-template-columns:repeat(3, minmax(0,1fr))}
+  .seg-sm .seg-btn{font-size:13.5px; padding:9px 6px}
+  @media (max-width:640px){
+    .seg{grid-template-columns:repeat(2, minmax(0,1fr))}
+    .seg-sm{grid-template-columns:repeat(3, minmax(0,1fr))}
+    .seg-btn{font-size:13px; padding:9px 4px}
+  }
+
+  .calc-input-area{margin-top:22px}
+  .subseg{display:inline-grid; grid-auto-flow:column; gap:4px; background:#F2F4F6; border-radius:12px; padding:4px; margin-bottom:14px}
+  .subseg-btn{border:0; background:transparent; cursor:pointer; border-radius:9px; padding:7px 14px; font-size:13.5px; font-weight:700; color:var(--muted)}
+  .subseg-btn.is-active{background:#fff; color:var(--blue-dark); box-shadow:0 1px 4px rgba(25,31,40,.12)}
+  .field-label{display:block; font-size:14px; font-weight:700; color:var(--ink-2); margin-bottom:7px}
+  .money-input{position:relative}
+  .money-input input{
+    width:100%; border:1.5px solid var(--line); border-radius:16px;
+    padding:15px 52px 15px 20px; font-size:clamp(22px, 3.4vw, 30px); font-weight:800;
+    font-family:inherit; color:var(--ink); background:#fff; letter-spacing:-.01em;
+    font-variant-numeric:tabular-nums; transition:border-color .12s ease, box-shadow .12s ease;
+  }
+  .money-input input::placeholder{color:#C2C9D2; font-weight:700}
+  .money-input input:focus{outline:none; border-color:var(--blue); box-shadow:0 0 0 4px rgba(49,130,246,.14)}
+  .money-input .unit{position:absolute; right:20px; top:50%; transform:translateY(-50%); font-size:19px; font-weight:700; color:var(--muted)}
+  .quick-row{display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin-top:11px}
+  .quick-label{font-size:12.5px; color:var(--muted); font-weight:600; margin-right:2px}
+  .chip{
+    border:1px solid var(--line); background:#fff; cursor:pointer;
+    border-radius:999px; padding:5px 12px; font-size:13px; font-weight:700; color:var(--ink-2);
+  }
+  .chip:hover{border-color:#BFD8FF; background:var(--blue-softer); color:var(--blue-dark)}
+  .chip-clear{color:var(--muted)}
+  .hint{margin:10px 0 0; font-size:12.5px; color:var(--muted)}
+
+  .calc-result{margin-top:18px}
+  .result-hero{
+    background:linear-gradient(135deg, #EEF6FF 0%, #E3F0FF 100%);
+    border:1px solid #D3E4FF; border-radius:16px; padding:18px 22px;
+  }
+  .result-label{display:block; font-size:13.5px; font-weight:700; color:var(--blue-dark)}
+  .result-big{
+    display:block; margin-top:2px; font-size:clamp(30px, 5vw, 44px); font-weight:800;
+    letter-spacing:-.03em; line-height:1.2; color:var(--ink); font-variant-numeric:tabular-nums;
+    word-break:break-all;
+  }
+  .result-big small{font-size:.48em; font-weight:700; margin-left:3px; letter-spacing:0}
+  .result-rows{margin-top:12px; border-top:1px solid var(--line); padding-top:6px}
+  .rrow{
+    display:flex; justify-content:space-between; align-items:baseline; gap:14px;
+    padding:9px 4px; border-bottom:1px dashed var(--line-soft); font-size:15px;
+  }
+  .rrow:last-child{border-bottom:0}
+  .rrow span:first-child{color:var(--muted); font-weight:600}
+  .rrow span:last-child{font-weight:700; font-variant-numeric:tabular-nums; text-align:right}
+  .rrow-strong span:first-child{color:var(--ink); font-weight:800}
+  .rrow-strong span:last-child{font-weight:800; font-size:16.5px}
+  .result-note{
+    margin:10px 0 0; font-size:12.5px; color:var(--muted);
+    background:#F7F8FA; border-radius:10px; padding:9px 12px;
+  }
+  .result-note b{color:var(--ink-2)}
+
+  .calc-actions{display:flex; flex-wrap:wrap; align-items:center; gap:9px; margin-top:18px}
+  .copy-status{font-size:13px; font-weight:700; color:var(--green)}
+  .disclaimer{margin:16px 0 0; font-size:12.5px; color:var(--muted); line-height:1.6}
+
+  /* memo */
+  .calc-memo{margin-top:20px}
+  .memo-title{margin:0 0 12px; font-size:17px; font-weight:800; letter-spacing:-.02em}
+  .memo-title small{font-size:12px; color:var(--muted); font-weight:600; margin-left:5px}
+  .table-scroll{overflow-x:auto; border:1px solid var(--line); border-radius:14px}
+  .memo-table{width:100%; min-width:620px; border-collapse:collapse; font-size:13.5px}
+  .memo-table th, .memo-table td{padding:11px 13px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+  .memo-table thead th{background:#F2F4F6; font-weight:800; color:var(--ink-2); font-size:13px}
+  .memo-table tbody th{width:96px; color:var(--ink-2); font-weight:700; background:#FAFBFC}
+  .memo-table tbody tr:last-child th, .memo-table tbody tr:last-child td{border-bottom:0}
+  .memo-table small{display:block; color:var(--muted); font-size:12px; margin-top:2px}
+  .memo-example{margin-top:12px; background:var(--blue-softer); border:1px solid #D9E8FF; border-radius:12px; padding:12px 14px; font-size:13.5px; color:var(--ink-2)}
+  .memo-example strong{display:block; font-size:12.5px; color:var(--blue-dark); margin-bottom:2px}
+  .memo-example b{font-weight:800}
+  .memo-list{margin:12px 0 0; padding-left:18px; font-size:12.5px; color:var(--muted); line-height:1.65}
+
+  /* ---------- quote builder ---------- */
+  .quote-layout{display:grid; grid-template-columns:minmax(0, 1.02fr) minmax(0, 0.98fr); gap:18px; align-items:start}
+  @media (max-width:1000px){ .quote-layout{grid-template-columns:1fr} }
+
+  .form-card{padding:22px 22px 8px}
+  .form-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px}
+  .form-head h2{margin:0; font-size:18px; font-weight:800; letter-spacing:-.02em}
+  .autosave{font-size:12px; font-weight:600; color:var(--muted); white-space:nowrap}
+  .group{border:0; margin:0 0 18px; padding:0}
+  .group legend{padding:0; margin-bottom:9px; font-size:14px; font-weight:800; color:var(--ink); letter-spacing:-.01em}
+  .group legend small{font-weight:600; color:var(--muted); font-size:12px; margin-left:3px}
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:9px}
+  .grid-3{display:grid; grid-template-columns:1.15fr 1fr 1fr; gap:9px}
+  @media (max-width:520px){ .grid-2, .grid-3{grid-template-columns:1fr} }
+  .field{display:flex; flex-direction:column; gap:4px; font-size:12.5px; font-weight:700; color:var(--muted); min-width:0}
+  .field em{font-style:normal; font-weight:500; color:var(--muted-2); margin-left:3px}
+  .field input, .field textarea, .items input{
+    width:100%; border:1px solid var(--line); border-radius:10px; padding:9px 11px;
+    font-family:inherit; font-size:14.5px; color:var(--ink); background:#fff;
+    transition:border-color .12s ease, box-shadow .12s ease; min-width:0;
+  }
+  .field textarea{resize:vertical; min-height:76px; line-height:1.5}
+  .field input::placeholder, .field textarea::placeholder, .items input::placeholder{color:#B4BDC8; font-weight:500}
+  .field input:focus, .field textarea:focus, .items input:focus{
+    outline:none; border-color:var(--blue); box-shadow:0 0 0 3px rgba(49,130,246,.14);
+  }
+  input[type="date"]{min-height:39px}
+  .more{margin-top:8px}
+  .more summary{cursor:pointer; font-size:12.5px; font-weight:700; color:var(--blue-dark); list-style:none; display:inline-flex; align-items:center; gap:5px; padding:3px 0}
+  .more summary::-webkit-details-marker{display:none}
+  .more summary::before{content:"＋"; font-weight:800}
+  .more[open] summary::before{content:"－"}
+  .more summary em{font-style:normal; color:var(--muted-2); font-weight:500}
+  .more[open] summary{margin-bottom:8px}
+
+  .items-head{
+    display:grid; grid-template-columns:minmax(0,2.3fr) 54px 96px 102px 32px; gap:6px;
+    font-size:11.5px; font-weight:700; color:var(--muted-2); padding:0 2px 5px;
+  }
+  .items-head span:nth-child(4){text-align:right}
+  .items{display:flex; flex-direction:column; gap:7px; margin-bottom:9px}
+  .items input{font-size:14px; padding:8px 9px}
+  .item-row{
+    display:grid; gap:6px; align-items:center;
+    grid-template-columns:minmax(0,2.3fr) 54px 96px 102px 32px;
+    grid-template-areas:"name qty price amt del";
+  }
+  .item-row .it-name{grid-area:name}
+  .item-row .it-qty{grid-area:qty; text-align:right; padding-left:4px; padding-right:6px}
+  .item-row .it-price{grid-area:price; text-align:right; padding-left:4px; padding-right:6px}
+  .item-row .it-amt{grid-area:amt; text-align:right; font-size:13.5px; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .item-row .it-del{grid-area:del}
+  .it-del{
+    width:32px; height:32px; border-radius:9px; border:1px solid var(--line); background:#fff;
+    color:var(--muted); cursor:pointer; font-size:13px; line-height:1;
+  }
+  .it-del:hover:not(:disabled){background:#FFF1F1; border-color:#FFD3D3; color:#D14343}
+  .it-del:disabled{opacity:.35; cursor:not-allowed}
+  @media (max-width:640px){
+    .items-head{display:none}
+    .item-row{
+      grid-template-columns:54px minmax(0,0.95fr) minmax(0,1.05fr) 30px;
+      grid-template-areas:"name name name del" "qty price amt del";
+      padding:9px; background:#F7F8FA; border-radius:12px; row-gap:7px;
+    }
+    .item-row .it-del{width:30px; height:30px; align-self:center}
+  }
+
+  /* preview */
+  .quote-preview-col{min-width:0}
+  .preview-toolbar{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px}
+  .toolbar-actions{display:flex; gap:8px}
+  .toolbar-hint{margin:0; font-size:12px; color:var(--muted)}
+  @media (max-width:640px){ .toolbar-hint{width:100%} }
+
+  .quote-sheet{
+    background:#fff; border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow);
+    padding:32px 34px 28px; font-size:13.5px; color:var(--ink);
+  }
+  @media (max-width:640px){ .quote-sheet{padding:22px 18px 20px; font-size:12.5px} }
+
+  .qs-top{display:flex; justify-content:space-between; align-items:flex-start; gap:14px; padding-bottom:16px; border-bottom:2px solid var(--ink)}
+  .qs-title{font-size:clamp(24px, 3.6vw, 31px); font-weight:800; letter-spacing:.2em; line-height:1.1}
+  .qs-title-en{font-size:10.5px; letter-spacing:.3em; color:var(--muted); font-weight:700; margin-top:4px}
+  .qs-meta{margin:0; display:flex; flex-direction:column; gap:4px; font-size:12.5px; text-align:right}
+  .qs-meta div{display:flex; justify-content:flex-end; gap:10px}
+  .qs-meta dt{color:var(--muted); flex:none}
+  .qs-meta dd{margin:0; font-weight:700; font-variant-numeric:tabular-nums}
+
+  .qs-parties{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:16px 0 14px}
+  @media (max-width:520px){ .qs-parties{grid-template-columns:1fr} }
+  .qs-party{border:1px solid var(--line); border-radius:10px; padding:11px 13px; min-width:0}
+  .qs-party-label{display:inline-block; font-size:10.5px; font-weight:800; letter-spacing:.06em; color:var(--blue-dark); background:var(--blue-soft); border-radius:6px; padding:2px 7px; margin-bottom:6px}
+  .qs-party-name{font-size:15.5px; font-weight:800; letter-spacing:-.01em; line-height:1.35; margin-bottom:3px; overflow-wrap:anywhere}
+  .qs-party-line{font-size:12.5px; color:var(--ink-2); line-height:1.55; overflow-wrap:anywhere}
+  .is-empty{color:var(--muted-2) !important; font-weight:500 !important}
+
+  .qs-lead{margin:0 0 8px; font-size:13px; color:var(--ink-2); font-weight:600}
+  .qs-table{width:100%; border-collapse:collapse; table-layout:fixed}
+  .qs-table th{
+    background:#F2F4F6; font-size:12px; font-weight:700; color:var(--ink-2);
+    padding:8px 9px; text-align:left; border-top:1.5px solid var(--ink); border-bottom:1px solid #D5DAE1;
+  }
+  .qs-table td{padding:9px 9px; border-bottom:1px solid var(--line); vertical-align:top; font-size:13px}
+  .qs-table .col-no{width:30px; text-align:center; color:var(--muted)}
+  .qs-table .col-qty{width:52px; text-align:right}
+  .qs-table .col-price{width:90px; text-align:right}
+  .qs-table .col-amt{width:96px; text-align:right; font-weight:700; font-variant-numeric:tabular-nums}
+  .qs-table td.col-name{overflow-wrap:anywhere; font-weight:600}
+  .qs-table td.col-qty, .qs-table td.col-price{font-variant-numeric:tabular-nums}
+  .qs-table tr.is-blank td{color:var(--muted-2); font-weight:500}
+  @media (max-width:640px){
+    .qs-table .col-no{width:26px}
+    .qs-table .col-qty{width:44px}
+    .qs-table .col-price{width:74px}
+    .qs-table .col-amt{width:86px}
+    .qs-table th, .qs-table td{padding:7px 5px; font-size:11.5px}
+  }
+
+  .qs-summary{display:flex; justify-content:flex-end; margin-top:12px}
+  .qs-totals{width:min(300px, 100%)}
+  .qs-trow{display:flex; justify-content:space-between; gap:16px; padding:6px 10px; font-size:13px}
+  .qs-trow span{color:var(--muted); font-weight:600}
+  .qs-trow b{font-weight:700; font-variant-numeric:tabular-nums}
+  .qs-grand{background:var(--blue-soft); border-radius:10px; margin-top:4px; padding:10px 12px; align-items:center}
+  .qs-grand span{color:var(--blue-dark); font-weight:800; font-size:14px}
+  .qs-grand b{color:var(--blue-dark); font-weight:800; font-size:18px}
+
+  .qs-notes{margin-top:16px; border:1px solid var(--line); border-radius:10px; background:#FAFBFC; padding:10px 13px; min-height:52px}
+  .qs-notes-label{font-size:10.5px; font-weight:800; color:var(--muted); letter-spacing:.05em; margin-bottom:3px}
+  .qs-notes-body{font-size:12.5px; color:var(--ink-2); white-space:pre-wrap; line-height:1.55; overflow-wrap:anywhere}
+  .qs-footnote{margin:12px 0 0; font-size:11.5px; color:var(--muted)}
+
+  /* ---------- info / faq / cta ---------- */
+  .info-section{padding-top:46px}
+  .info-section h2{margin:0 0 16px; font-size:clamp(20px, 2.6vw, 25px); font-weight:800; letter-spacing:-.03em}
+  .guide-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:12px}
+  @media (max-width:820px){ .guide-grid{grid-template-columns:1fr} }
+  .guide-card{background:#fff; border-radius:16px; box-shadow:var(--shadow); padding:20px}
+  .guide-num{display:inline-grid; place-items:center; width:26px; height:26px; border-radius:8px; background:var(--blue-soft); color:var(--blue-dark); font-size:13px; font-weight:800; margin-bottom:9px}
+  .guide-card h3{margin:0 0 6px; font-size:15.5px; font-weight:800; letter-spacing:-.01em}
+  .guide-card p{margin:0; font-size:13.5px; color:var(--muted); line-height:1.65}
+  .guide-card b{color:var(--ink-2)}
+
+  .faq-list{display:flex; flex-direction:column; gap:8px}
+  .faq-item{background:#fff; border-radius:14px; box-shadow:var(--shadow); padding:0 18px}
+  .faq-item summary{
+    cursor:pointer; list-style:none; padding:15px 24px 15px 0; font-size:15px; font-weight:800;
+    letter-spacing:-.01em; position:relative;
+  }
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item summary::after{content:"＋"; position:absolute; right:2px; top:50%; transform:translateY(-50%); color:var(--muted-2); font-weight:700}
+  .faq-item[open] summary::after{content:"－"}
+  .faq-item p{margin:0 0 16px; font-size:14px; color:var(--muted); line-height:1.7}
+
+  .cta-section{padding-top:46px; padding-bottom:10px}
+  .cta-box{background:linear-gradient(180deg, #FFFFFF 0%, #F2F7FE 100%); border:1px solid var(--line); border-radius:22px; padding:26px 28px; box-shadow:var(--shadow)}
+  @media (max-width:640px){ .cta-box{padding:20px 18px} }
+  .cta-box h2{margin:10px 0 4px; font-size:clamp(19px, 2.5vw, 24px); font-weight:800; letter-spacing:-.03em}
+  .cta-box > p{margin:0 0 16px; font-size:13.5px; color:var(--muted)}
+  .cta-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  @media (max-width:760px){ .cta-grid{grid-template-columns:1fr} }
+  .cta-card{background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 18px 16px; display:flex; flex-direction:column}
+  .cta-tag{align-self:flex-start; font-size:11.5px; font-weight:800; color:var(--blue-dark); background:var(--blue-soft); border-radius:999px; padding:3px 10px; margin-bottom:8px}
+  .cta-tag-alt{color:#0A6E4E; background:var(--green-soft)}
+  .cta-card h3{margin:0 0 5px; font-size:16px; font-weight:800; letter-spacing:-.015em}
+  .cta-card p{margin:0 0 13px; font-size:13px; color:var(--muted); line-height:1.6; flex:1}
+  .cta-actions{display:flex; flex-wrap:wrap; gap:7px}
+
+  .site-footer{border-top:1px solid var(--line); margin-top:46px; padding:24px 0 34px; background:#fff}
+  .site-footer .foot-inner{display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; align-items:center}
+  .site-footer p{margin:0; font-size:12.5px; color:var(--muted); line-height:1.65}
+  .site-footer strong{color:var(--ink-2)}
+
+  /* toast */
+  .toast{
+    position:fixed; left:50%; bottom:26px; transform:translate(-50%, 16px);
+    background:var(--ink); color:#fff; font-size:13.5px; font-weight:700;
+    padding:11px 18px; border-radius:999px; box-shadow:var(--shadow-lg);
+    opacity:0; pointer-events:none; transition:opacity .18s ease, transform .18s ease; z-index:100;
+    max-width:calc(100% - 32px); text-align:center;
+  }
+  .toast.show{opacity:1; transform:translate(-50%, 0)}
+
+  /* ---------- print: A4 견적서만 ---------- */
+  @media print{
+    @page{ size:A4; margin:13mm 12mm; }
+    html, body{ background:#fff !important; }
+    body{ -webkit-print-color-adjust:exact; print-color-adjust:exact; font-size:10pt; }
+    .site-header, .hero, .tabs, #panel-calc, .quote-form-col, .preview-toolbar,
+    .info-section, .cta-section, .site-footer, .toast, .no-print{ display:none !important; }
+    main{ display:block !important; }
+    .wrap.app{ width:auto !important; max-width:none !important; margin:0 !important; padding:0 !important; }
+    #panel-quote{ display:block !important; }
+    .quote-layout{ display:block !important; }
+    .quote-preview-col{ display:block !important; }
+    .quote-sheet{
+      border:0 !important; box-shadow:none !important; border-radius:0 !important;
+      padding:0 !important; width:auto !important; max-width:none !important;
+      font-size:10.2pt; color:#000;
+    }
+    .qs-title{ font-size:22pt; }
+    .qs-top{ border-bottom:2px solid #000; }
+    .qs-party{ border-color:#9AA3AE; }
+    .qs-table thead{ display:table-header-group; }
+    .qs-table tr{ break-inside:avoid; page-break-inside:avoid; }
+    .qs-table th{ border-top:1.5px solid #000; border-bottom:1px solid #8A929C; background:#F2F4F6 !important; }
+    .qs-table td{ border-bottom:1px solid #C9CED4; }
+    .qs-table tr.is-blank{ display:none !important; }
+    .qs-grand, .qs-notes, .qs-party-label{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .is-empty{ visibility:hidden; }
+    .qs-footnote{ margin-top:10pt; }
+    a{ text-decoration:none; color:#000; }
+  }
+</style>
+</head>
+<body id="top">
+
+<header class="site-header no-print">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="무료 견적서·부가세 계산기 처음으로">
+      <span class="brand-mark" aria-hidden="true">₩</span>
+      <span class="brand-text">
+        <strong>견적서 · 부가세 계산기</strong>
+        <small>무료 · 브라우저 로컬 실행</small>
+      </span>
+    </a>
+    <nav class="header-nav" aria-label="주요 메뉴">
+      <a href="#calc" data-goto="calc">부가세·3.3% 계산기</a>
+      <a href="#quote" data-goto="quote">견적서 만들기</a>
+      <a href="#guide">계산 공식</a>
+      <a href="#faq">자주 묻는 질문</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero no-print">
+    <div class="wrap">
+      <span class="eyebrow">1인 사업자 · 프리랜서 무료 웹툴</span>
+      <h1>무료 견적서 생성기 · 부가세·3.3% 계산기</h1>
+      <p class="hero-sub">견적서는 10초 만에, 부가세(10%)와 원천징수(3.3%)는 자동으로.<br>설치·회원가입 없이 브라우저에서 바로 쓰고, 입력한 내용은 서버로 전송되지 않습니다.</p>
+      <ul class="hero-chips">
+        <li>서버 전송 없음</li>
+        <li>회원가입 없음</li>
+        <li>A4 인쇄 · PDF 저장</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap app" id="calc">
+    <div class="tabs no-print" role="tablist" aria-label="도구 선택">
+      <button id="tab-calc" class="tab" type="button" role="tab" aria-selected="true" aria-controls="panel-calc" data-tab="calc">
+        <span class="tab-ico" aria-hidden="true">₩</span>
+        <span><strong>부가세·3.3% 계산기</strong><small>VAT 순산·역산 / 원천징수 세전·실수령</small></span>
+      </button>
+      <button id="tab-quote" class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-quote" data-tab="quote" tabindex="-1">
+        <span class="tab-ico" aria-hidden="true">▤</span>
+        <span><strong>10초 견적서 생성기</strong><small>품목 입력 → 인쇄 / PDF 저장</small></span>
+      </button>
+    </div>
+
+    <!-- ================= TAB 1 : 계산기 ================= -->
+    <section id="panel-calc" class="panel" role="tabpanel" aria-labelledby="tab-calc">
+      <div class="card calc-card">
+        <div class="seg" id="calc-mode" role="group" aria-label="계산 모드">
+          <button type="button" class="seg-btn is-active" data-mode="supply" aria-pressed="true">공급가액 → 합계</button>
+          <button type="button" class="seg-btn" data-mode="inverse" aria-pressed="false">합계 → 공급가액</button>
+          <button type="button" class="seg-btn" data-mode="withholding" aria-pressed="false">3.3% 원천징수</button>
+          <button type="button" class="seg-btn" data-mode="memo" aria-pressed="false">간이·일반과세 메모</button>
+        </div>
+
+        <div id="calc-input-area" class="calc-input-area">
+          <div id="calc-withholding-dir" class="subseg" role="group" aria-label="원천징수 계산 방향" hidden>
+            <button type="button" class="subseg-btn is-active" data-dir="gross" aria-pressed="true">세전 → 실수령</button>
+            <button type="button" class="subseg-btn" data-dir="net" aria-pressed="false">실수령 → 세전</button>
+          </div>
+          <label id="calc-input-label" class="field-label" for="calc-input">공급가액 (부가세 별도)</label>
+          <div class="money-input">
+            <input id="calc-input" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="예: 1,000,000" aria-describedby="calc-input-hint">
+            <span class="unit" aria-hidden="true">원</span>
+          </div>
+          <div class="quick-row" id="quick-row">
+            <span class="quick-label">빠른 입력</span>
+            <button type="button" class="chip" data-amount="1000000">100만</button>
+            <button type="button" class="chip" data-amount="3000000">300만</button>
+            <button type="button" class="chip" data-amount="5000000">500만</button>
+            <button type="button" class="chip" data-amount="10000000">1,000만</button>
+            <button type="button" class="chip chip-clear" data-amount="0">지우기</button>
+          </div>
+          <p id="calc-input-hint" class="hint">숫자만 입력해도 콤마가 자동으로 붙습니다.</p>
+        </div>
+
+        <div id="calc-result" class="calc-result" aria-live="polite"></div>
+
+        <!-- 간이과세 / 일반과세 비교 메모 (정적 콘텐츠) -->
+        <div id="calc-memo" class="calc-memo" hidden>
+          <h3 class="memo-title">간이과세 · 일반과세 간단 비교 <small>2026년 기준 · 참고용</small></h3>
+          <div class="table-scroll">
+            <table class="memo-table">
+              <thead>
+                <tr><th scope="col">구분</th><th scope="col">일반과세자</th><th scope="col">간이과세자</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">대상</th>
+                  <td>간이과세자가 아닌 사업자</td>
+                  <td>직전 연도 공급대가 <b>1억 400만 원 미만</b>인 개인사업자 등<small>부동산임대업·과세유흥장소는 4,800만 원 미만, 일부 업종 제외</small></td>
+                </tr>
+                <tr>
+                  <th scope="row">세액 계산</th>
+                  <td>공급가액 × 10% − 매입세액 공제</td>
+                  <td>공급대가 × 업종별 부가가치율(15~40%) × 10%<small>매입 공제: 세금계산서를 받은 공급대가 × 0.5%</small></td>
+                </tr>
+                <tr>
+                  <th scope="row">신고·납부</th>
+                  <td>1기(1~6월)·2기(7~12월), 기간 종료 후 25일 내 (1월·7월)</td>
+                  <td>1.1~12.31, 다음 해 1월 25일까지 (연 1회)</td>
+                </tr>
+                <tr>
+                  <th scope="row">세금계산서</th>
+                  <td>발급 가능</td>
+                  <td>직전 연도 공급대가 4,800만 원 이상이면 발급, 미만이면 영수증</td>
+                </tr>
+                <tr>
+                  <th scope="row">납부면제</th>
+                  <td>없음</td>
+                  <td>해당 과세기간 공급대가 <b>4,800만 원 미만</b>이면 납부의무 면제(가산세 제외)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="memo-example">
+            <strong>계산 예시</strong>
+            연 공급대가 6,000만 원 · 정보통신업(부가가치율 30%) → 6,000만 원 × 30% × 10% = <b>180만 원</b> (매입 공제 전)
+          </div>
+          <ul class="memo-list">
+            <li>업종별 부가가치율: 소매·음식점 15% · 제조·농림어업 20% · 숙박 25% · 건설·정보통신·기타 서비스 30% · 금융보험·전문과학기술·부동산 관련 40%</li>
+            <li>부가세 과세 대상과 면세 여부는 업종·사업 형태에 따라 달라요. 실제 신고 전 국세청 홈택스나 세무 전문가와 확인하세요.</li>
+          </ul>
+        </div>
+
+        <div class="calc-actions" id="calc-actions">
+          <button type="button" id="copy-btn" class="btn btn-soft">결과 복사</button>
+          <button type="button" id="calc-reset-btn" class="btn btn-ghost">입력 지우기</button>
+          <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+        </div>
+        <p class="disclaimer">참고용 계산기입니다. 원 단위 반올림 기준이며 실제 세금 신고·법적 판단의 기준이 아닙니다. 신고 전 국세청 홈택스나 세무 전문가와 확인하세요.</p>
+      </div>
+    </section>
+
+    <!-- ================= TAB 2 : 견적서 ================= -->
+    <section id="panel-quote" class="panel" role="tabpanel" aria-labelledby="tab-quote" hidden>
+      <div class="quote-layout">
+        <div class="quote-form-col no-print">
+          <div class="card form-card">
+            <div class="form-head">
+              <h2>견적서 내용</h2>
+              <span class="autosave" id="autosave-status" role="status" aria-live="polite">자동 저장 준비됨</span>
+            </div>
+
+            <fieldset class="group">
+              <legend>기본 정보</legend>
+              <div class="grid-3">
+                <label class="field"><span>견적번호</span>
+                  <input id="q-number" type="text" maxlength="30" autocomplete="off" placeholder="Q-20260101-0000">
+                </label>
+                <label class="field"><span>견적일</span>
+                  <input id="q-date" type="date">
+                </label>
+                <label class="field"><span>유효기간 (일)</span>
+                  <input id="q-valid" type="number" min="1" max="365" step="1" value="14" inputmode="numeric">
+                </label>
+              </div>
+              <div class="field" style="margin-top:9px">
+                <span>부가세 표시 방식</span>
+                <div class="seg seg-sm" id="q-vat-mode" role="group" aria-label="부가세 표시 방식">
+                  <button type="button" class="seg-btn is-active" data-vat="exclusive" aria-pressed="true">별도 (10% 추가)</button>
+                  <button type="button" class="seg-btn" data-vat="inclusive" aria-pressed="false">포함</button>
+                  <button type="button" class="seg-btn" data-vat="none" aria-pressed="false">없음 (면세)</button>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="group">
+              <legend>공급자 <small>(내 정보)</small></legend>
+              <div class="grid-2">
+                <label class="field"><span>상호 · 이름</span>
+                  <input id="q-s-name" type="text" maxlength="60" autocomplete="off" placeholder="예: 프로테크 / 홍길동">
+                </label>
+                <label class="field"><span>사업자등록번호 <em>선택</em></span>
+                  <input id="q-s-biz" type="text" maxlength="20" autocomplete="off" placeholder="123-45-67890">
+                </label>
+              </div>
+              <details class="more" id="q-s-more">
+                <summary>대표자 · 연락처 · 주소 입력 <em>선택</em></summary>
+                <div class="grid-2">
+                  <label class="field"><span>대표자명</span>
+                    <input id="q-s-ceo" type="text" maxlength="40" autocomplete="off" placeholder="예: 홍길동">
+                  </label>
+                  <label class="field"><span>연락처 (이메일 · 전화)</span>
+                    <input id="q-s-contact" type="text" maxlength="80" autocomplete="off" placeholder="hello@example.com / 010-0000-0000">
+                  </label>
+                  <label class="field" style="grid-column:1 / -1"><span>주소</span>
+                    <input id="q-s-addr" type="text" maxlength="120" autocomplete="off" placeholder="서울시 강동구 …">
+                  </label>
+                </div>
+              </details>
+            </fieldset>
+
+            <fieldset class="group">
+              <legend>받는 분 <small>(고객)</small></legend>
+              <div class="grid-2">
+                <label class="field"><span>상호 · 이름</span>
+                  <input id="q-c-name" type="text" maxlength="60" autocomplete="off" placeholder="예: (주)고객사 / 김고객">
+                </label>
+                <label class="field"><span>담당자 <em>선택</em></span>
+                  <input id="q-c-manager" type="text" maxlength="40" autocomplete="off" placeholder="예: 김담당 과장">
+                </label>
+                <label class="field"><span>연락처 <em>선택</em></span>
+                  <input id="q-c-contact" type="text" maxlength="80" autocomplete="off" placeholder="이메일 · 전화">
+                </label>
+                <label class="field"><span>주소 <em>선택</em></span>
+                  <input id="q-c-addr" type="text" maxlength="120" autocomplete="off" placeholder="받는 분 주소">
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="group">
+              <legend>품목</legend>
+              <div class="items-head" aria-hidden="true">
+                <span>품목명</span><span>수량</span><span>단가 (원)</span><span>금액</span><span></span>
+              </div>
+              <div id="q-items" class="items"></div>
+              <button type="button" class="btn btn-soft btn-sm" id="q-add-item">＋ 품목 추가</button>
+            </fieldset>
+
+            <fieldset class="group">
+              <legend>비고 <small>(입금 계좌 · 납기 등)</small></legend>
+              <label class="field">
+                <span class="sr-only">비고</span>
+                <textarea id="q-notes" rows="3" maxlength="500" placeholder="예: 입금 계좌: 카카오뱅크 0000-00-000000 (홍길동) / 납기: 발주 후 7일 소요"></textarea>
+              </label>
+            </fieldset>
+          </div>
+        </div>
+
+        <div class="quote-preview-col">
+          <div class="preview-toolbar no-print">
+            <div class="toolbar-actions">
+              <button type="button" id="q-print-btn" class="btn btn-primary">인쇄 / PDF 저장</button>
+              <button type="button" id="q-reset-btn" class="btn btn-ghost">초기화</button>
+            </div>
+            <p class="toolbar-hint">인쇄 대화상자에서 ‘PDF로 저장’을 선택하세요.</p>
+          </div>
+
+          <div class="quote-sheet" id="quote-sheet" aria-label="견적서 미리보기">
+            <div class="qs-top">
+              <div>
+                <div class="qs-title">견적서</div>
+                <div class="qs-title-en">QUOTATION</div>
+              </div>
+              <dl class="qs-meta">
+                <div><dt>견적번호</dt><dd id="qs-number">—</dd></div>
+                <div><dt>견적일</dt><dd id="qs-date">—</dd></div>
+                <div><dt>유효기간</dt><dd id="qs-valid">—</dd></div>
+              </dl>
+            </div>
+
+            <div class="qs-parties">
+              <div class="qs-party">
+                <span class="qs-party-label">공급자</span>
+                <div class="qs-party-name is-empty" id="qs-supplier-name">상호 · 이름</div>
+                <div class="qs-party-line" id="qs-supplier-biz" hidden></div>
+                <div class="qs-party-line" id="qs-supplier-ceo" hidden></div>
+                <div class="qs-party-line" id="qs-supplier-contact" hidden></div>
+                <div class="qs-party-line" id="qs-supplier-addr" hidden></div>
+              </div>
+              <div class="qs-party">
+                <span class="qs-party-label">받는 분</span>
+                <div class="qs-party-name is-empty" id="qs-client-name">상호 · 이름</div>
+                <div class="qs-party-line" id="qs-client-manager" hidden></div>
+                <div class="qs-party-line" id="qs-client-contact" hidden></div>
+                <div class="qs-party-line" id="qs-client-addr" hidden></div>
+              </div>
+            </div>
+
+            <p class="qs-lead">아래와 같이 견적드립니다.</p>
+
+            <table class="qs-table">
+              <thead>
+                <tr>
+                  <th class="col-no" scope="col">No</th>
+                  <th class="col-name" scope="col">품목</th>
+                  <th class="col-qty" scope="col">수량</th>
+                  <th class="col-price" scope="col">단가</th>
+                  <th class="col-amt" scope="col">금액</th>
+                </tr>
+              </thead>
+              <tbody id="qs-items"></tbody>
+            </table>
+
+            <div class="qs-summary">
+              <div class="qs-totals">
+                <div class="qs-trow"><span>공급가액</span><b id="qs-supply">0원</b></div>
+                <div class="qs-trow" id="qs-vat-row"><span>부가세 (10%)</span><b id="qs-vat">0원</b></div>
+                <div class="qs-trow qs-grand"><span>합계</span><b id="qs-total">0원</b></div>
+              </div>
+            </div>
+
+            <div class="qs-notes" id="qs-notes-block">
+              <div class="qs-notes-label">비고</div>
+              <div class="qs-notes-body is-empty" id="qs-notes">입금 계좌·납기 등을 입력하면 여기에 표시됩니다.</div>
+            </div>
+
+            <p class="qs-footnote" id="qs-footnote"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= 계산 공식 안내 ================= -->
+  <section class="wrap info-section no-print" id="guide">
+    <h2>부가세 계산과 견적서 작성, 이렇게 합니다</h2>
+    <div class="guide-grid">
+      <article class="guide-card">
+        <span class="guide-num" aria-hidden="true">1</span>
+        <h3>부가세 10% 계산</h3>
+        <p>공급가액의 10%가 부가세입니다. <b>공급가액 1,000,000원 → 부가세 100,000원 → 합계 1,100,000원.</b></p>
+      </article>
+      <article class="guide-card">
+        <span class="guide-num" aria-hidden="true">2</span>
+        <h3>합계에서 공급가액 역산</h3>
+        <p>부가세가 포함된 합계를 1.1로 나누면 공급가액입니다. <b>합계 1,100,000원 → 공급가액 1,000,000원, 부가세 100,000원.</b></p>
+      </article>
+      <article class="guide-card">
+        <span class="guide-num" aria-hidden="true">3</span>
+        <h3>프리랜서 3.3% 원천징수</h3>
+        <p>사업소득 소득세 3% + 지방소득세 0.3%를 세전 금액에서 뺍니다. <b>세전 1,000,000원 → 원천징수 33,000원 → 실수령 967,000원.</b></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="wrap info-section no-print" id="faq">
+    <h2>자주 묻는 질문</h2>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>정말 무료인가요?</summary>
+        <p>네. 부가세·원천징수 계산, 견적서 작성, A4 인쇄·PDF 저장까지 모든 기능을 무료로 쓸 수 있습니다. 회원가입이나 설치도 필요 없습니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>입력한 내용이 서버로 전송되나요?</summary>
+        <p>아니요. 모든 계산과 견적서 작성은 이용자의 브라우저 안에서만 처리됩니다. 임시저장 데이터는 이 기기의 브라우저 저장소(localStorage)에만 남습니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>합계 금액에서 공급가액을 어떻게 역산하나요?</summary>
+        <p>부가세가 포함된 합계를 1.1로 나누면 공급가액이 됩니다. 예를 들어 합계 1,100,000원이면 공급가액 1,000,000원, 부가세 100,000원입니다. 이 계산기는 원 단위 반올림 기준입니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>프리랜서 3.3% 원천징수는 어떻게 계산되나요?</summary>
+        <p>사업소득 소득세 3%와 지방소득세(소득세의 10%) 0.3%를 합한 3.3%를 세전 금액에서 뺍니다. 예를 들어 세전 1,000,000원이면 원천징수 33,000원, 실수령 967,000원입니다. 반올림 기준이라 실제 원천징수와 1원 정도 차이가 날 수 있습니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>간이과세자와 일반과세자는 무엇이 다른가요?</summary>
+        <p>일반과세자는 공급가액의 10%를 부가세로 내고 매입세액을 공제받으며 1년에 두 번 신고합니다. 간이과세자는 직전 연도 공급대가 1억 400만 원 미만인 개인사업자 등이 적용받고, 공급대가 × 업종별 부가가치율(15~40%) × 10%로 계산해 1년에 한 번 신고합니다. 자세한 표는 ‘간이·일반과세 메모’ 탭에서 볼 수 있습니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>견적서를 PDF로 저장하려면 어떻게 하나요?</summary>
+        <p>견적서 탭에서 ‘인쇄 / PDF 저장’ 버튼을 누르면 인쇄 대화상자가 열립니다. 인쇄 대화상자의 대상(프린터)에서 ‘PDF로 저장’을 선택하세요. A4 레이아웃에 맞춰 입력 폼 없이 견적서만 출력됩니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>견적서에 부가세를 꼭 별도로 표시해야 하나요?</summary>
+        <p>과세사업자의 일반적인 견적서는 공급가액·부가세·합계를 나눠 적습니다. 면세이거나 부가세를 받지 않는 거래라면 ‘부가세 없음(면세)’을 선택하세요. 세금계산서 발급 의무는 사업 형태에 따라 다르니 세무 전문가에게 확인하는 것이 안전합니다.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ================= 전환 CTA ================= -->
+  <section class="wrap cta-section no-print" id="more">
+    <div class="cta-box">
+      <span class="eyebrow">함께 보면 좋은 도구</span>
+      <h2>새는 돈은 막고, 사업 관리는 한 화면에</h2>
+      <p>이 페이지는 1인 사업자를 위한 무료 도구입니다. 아래 도구도 참고해 보세요.</p>
+      <div class="cta-grid">
+        <article class="cta-card">
+          <span class="cta-tag">구독 · 고정지출</span>
+          <h3>구독·고정지출 ‘새는 돈 방어’ 키트</h3>
+          <p>매달 빠져나가는 구독료·고정지출과 해지 D-Day를 구글시트·엑셀 한 장으로 관리하세요. 무료 구독료 계산기로 먼저 확인해 볼 수 있습니다.</p>
+          <div class="cta-actions">
+            <a class="btn btn-soft btn-sm" href="https://jisu1989.github.io/sub-shield-kit/" target="_blank" rel="noopener">무료 구독료 계산기</a>
+            <a class="btn btn-ghost btn-sm" href="https://jisuoh.gumroad.com/l/sub-shield-kit" target="_blank" rel="noopener">키트 보기 ($9)</a>
+          </div>
+        </article>
+        <article class="cta-card">
+          <span class="cta-tag cta-tag-alt">1인 사업자 플래너</span>
+          <h3>ProTech Dash</h3>
+          <p>일정·할 일·목표·메모를 한 화면에 모아 보는 데일리 플래너. 무료 플랜으로 시작해 보세요.</p>
+          <div class="cta-actions">
+            <a class="btn btn-ghost btn-sm" href="https://protech.one/" target="_blank" rel="noopener">protech.one 방문하기</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer no-print">
+  <div class="wrap foot-inner">
+    <p><strong>무료 견적서 생성기 · 부가세·3.3% 계산기</strong> — 모든 계산과 저장이 브라우저 안에서만 이뤄지는 로컬 도구입니다.</p>
+    <p>참고용 정보이며 세무·법률 자문이 아닙니다. · ProTech</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="calc-core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
